@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorpresa Romántica</title>
+    <style>
+        body {
+            font-family: "Georgia", serif;
+            background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+            text-align: center;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .contenedor {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            padding: 40px;
+            margin: auto;
+            width: 380px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(255, 145, 186, 0.4);
+            animation: fadeIn 1.5s ease;
+        }
+
+        h2, h3 {
+            color: #b30059;
+        }
+
+        #segunda-pantalla {
+            display: none;
+        }
+
+        input {
+            padding: 12px;
+            width: 70%;
+            margin-top: 15px;
+            font-size: 16px;
+            border: 2px solid #ff9ac2;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin-top: 15px;
+            font-size: 17px;
+            background: #ff5fa2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e04886;
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 260px;
+            margin-top: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 140, 178, 0.4);
+        }
+
+        #error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Corazones flotando */
+        .corazon {
+            position: fixed;
+            color: #ff5fa2;
+            font-size: 25px;
+            animation: flotar 5s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) scale(1); opacity: 0.9;}
+            100% { transform: translateY(-800px) scale(1.8); opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla 1 -->
+    <div id="primera-pantalla" class="contenedor">
+        <h2>Hola amor… 💖</h2>
+        <h3>Te tengo una sorpresa muy especial ✨</h3>
+        <p>Pero primero… ingresa la contraseña:</p>
+        <input type="password" id="password">
+        <br>
+        <button onclick="verificar()">Entrar</button>
+        <p id="error"></p>
+    </div>
+
+    <!-- Pantalla 2 -->
+    <div id="segunda-pantalla" class="contenedor">
+        <h2>Mi miércoles perfecto… 💗</h2>
+        <h3>
+            El miércoles es un día especial,<br>
+            mapachín tiene una sorpresa para ti… <br>
+            No faltes, ¿sí? ✨🦝💞
+        </h3>
+
+        <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Snoopy_Peanuts.png" alt="Snoopy romántico">
+    </div>
+
+    <script>
+        function verificar() {
+            const clave = document.getElementById("password").value;
+            if (clave === "11.11") {
+                document.getElementById("primera-pantalla").style.display = "none";
+                document.getElementById("segunda-pantalla").style.display = "block";
+            } else {
+                document.getElementById("error").innerText = "Contraseña incorrecta, mi amor 💕";
+            }
+        }
+
+        // Corazones flotando
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerText = "💗";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.bottom = "-20px";
+            corazon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 6000);
+        }
+
+        setInterval(crearCorazon, 600);
+    </script>
+
+</body>
+</html>
